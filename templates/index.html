@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>CineVault — Intelligent Footage Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">C<span>V</span></span>
+        <span class="brand-name">CINE<span>VAULT</span><small>MEDIA LIBRARY</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" id="allClipsBtn"><span class="nav-icon">▦</span> All footage <span class="nav-count" id="navCount">0</span></button>
+      <div class="side-label side-label-spaced">LIBRARY</div>
+      <div class="side-note">Your footage, searchable and organized.</div>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-icon">◈</div>
+          <div><strong>Local library</strong><small>Files stay on this machine</small></div>
+          <span class="online-dot"></span>
+        </div>
+        <div class="version">CINEVAULT <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">LIBRARY <span>/</span> <strong>ALL FOOTAGE</strong></div>
+        <div class="top-actions">
+          <span class="local-status"><i></i> LOCAL WORKSPACE</span>
+          <button class="upload-btn" id="uploadTopBtn"><span>＋</span> Import footage</button>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE ARCHIVE</div>
+            <h1>Every frame.<br><em>Within reach.</em></h1>
+            <p class="hero-copy">A focused workspace for the footage behind your next great story.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+            <div class="art-core"><span>CV</span><small>01 / ARCHIVE</small></div>
+            <div class="art-cross"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">TOTAL CLIPS</span><strong id="statClips">0</strong><span class="stat-foot">IN YOUR LIBRARY</span></div>
+          <div class="stat-card"><span class="stat-label">STORAGE USED</span><strong id="statStorage">0 MB</strong><span class="stat-foot">LOCAL MEDIA FILES</span></div>
+          <div class="stat-card"><span class="stat-label">TOTAL DURATION</span><strong id="statDuration">—</strong><span class="stat-foot">AVAILABLE FOOTAGE</span></div>
+        </div>
+
+        <div class="library-heading">
+          <div><div class="eyebrow">THE COLLECTION</div><h2>Your footage <span id="resultCount">0</span></h2></div>
+          <div class="view-label">GRID VIEW <span>▦</span></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search clips, notes or tags..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="filter-chip" id="clearSearchBtn">Clear filters <span>×</span></button>
+        </div>
+
+        <div id="clipGrid" class="clip-grid"></div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-symbol">▧</div>
+          <h3>Your library starts here.</h3>
+          <p>Import your first video to build a searchable footage archive.</p>
+          <button class="upload-btn" id="emptyUploadBtn">＋ Import your first clip</button>
+        </div>
+      </section>
+      <footer>BUILT FOR THE PEOPLE BEHIND THE CAMERA <span>·</span> CINEVAULT OPEN SOURCE</footer>
+    </main>
+  </div>
+
+  <input type="file" id="fileInput" accept="video/*,.mts,.m2ts" multiple hidden>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-preview" id="modalPreview"></div>
+      <div class="modal-body">
+        <div class="eyebrow">CLIP DETAILS</div>
+        <h2 id="modalTitle">Clip title</h2>
+        <div class="metadata" id="modalMetadata"></div>
+        <label class="field-label" for="tagInput">TAGS <small>Separate with commas</small></label>
+        <input class="modal-input" id="tagInput" placeholder="interview, b-roll, sunset">
+        <label class="field-label" for="notesInput">NOTES</label>
+        <textarea class="modal-input notes-input" id="notesInput" placeholder="Add shot details, scene notes or anything worth remembering..."></textarea>
+        <div class="modal-actions">
+          <button class="delete-btn" id="deleteClipBtn">Delete clip</button>
+          <button class="save-btn" id="saveClipBtn">Save changes ↗</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
